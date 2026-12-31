@@ -1,0 +1,24 @@
+.action-hint {
+  position: absolute;
+  /* Acima das habilidades, que ficam no canto de baixo. */
+  bottom: calc(var(--px) * 52);
+  left: 50%;
+  padding: 0 calc(var(--px) * 8) calc(var(--px) * 2);
+  border: calc(var(--px) * 1) solid #5a5168;
+  border-width: calc(var(--px) * 1) 0;
+  outline: none;
+  background: rgb(7 6 14 / 90%);
+  color: #efe6da;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  translate: -50%;
+}
+
+.action-hint kbd {
+  margin-right: calc(var(--px) * 3);
+  padding: 0 calc(var(--px) * 4);
+  background: #c9bda8;
+  color: #17121f;
+  font: inherit;
+}

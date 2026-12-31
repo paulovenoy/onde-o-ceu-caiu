@@ -1,0 +1,125 @@
+.game-panel {
+  position: absolute;
+  inset: 0;
+  /* Acima das teclas das habilidades e dos botões de toque. */
+  z-index: 2;
+  display: grid;
+  /* A linha não cresce além da tela, para a caixa saber quando rolar. */
+  grid-template: minmax(0, 100%) / 100%;
+  place-items: center;
+  background: rgb(8 5 24 / 74%);
+  pointer-events: auto;
+  animation: game-panel-in 400ms steps(6);
+}
+
+.game-panel-box {
+  width: calc(var(--px) * 372);
+  /* No celular deitado nem tudo cabe: rola com o dedo, que no resto da página não rola nada. */
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: #6a5f86 transparent;
+  padding: calc(var(--px) * 6) calc(var(--px) * 14) calc(var(--px) * 10);
+  border: calc(var(--px) * 6) solid transparent;
+  border-image: url("/assets/ui/panel.png") 6 fill / calc(var(--px) * 6) stretch;
+  text-align: center;
+  image-rendering: pixelated;
+}
+
+.game-panel h2 {
+  margin: 0 0 calc(var(--px) * 6);
+  color: #f0a068;
+  font-weight: normal;
+  font-size: calc(var(--px) * 37.3333);
+  line-height: calc(var(--px) * 32);
+  text-shadow: 0 calc(var(--px) * 2) 0 #07060e;
+}
+
+.game-panel p {
+  margin: 0 0 calc(var(--px) * 6);
+}
+
+.game-panel-menu {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--px) * 4);
+  margin-top: calc(var(--px) * 10);
+}
+
+.game-panel-menu .pixel-button {
+  width: calc(var(--px) * 190);
+}
+
+/* Mais larga, para cada frase caber numa linha e o título não sair da tela. */
+.game-panel[data-panel="ending"] .game-panel-box {
+  width: calc(var(--px) * 456);
+}
+
+/* A pausa aparece na hora e cabe inteira na tela. */
+.game-panel[data-panel="pause"] {
+  animation: none;
+}
+
+.game-panel[data-panel="pause"] .game-panel-menu {
+  gap: calc(var(--px) * 2);
+  margin-top: calc(var(--px) * 4);
+}
+
+.pause-controls {
+  display: grid;
+  margin: 0;
+  /* Linhas justas: são muitos comandos para a altura do jogo. */
+  line-height: calc(var(--px) * 14);
+}
+
+.pause-controls div {
+  display: grid;
+  /* A explicação é bem mais comprida que o nome: assim cada comando cabe numa linha. */
+  grid-template-columns: calc(var(--px) * 100) 1fr;
+  gap: calc(var(--px) * 10);
+}
+
+.pause-controls dt {
+  color: #e8c49c;
+  text-align: right;
+}
+
+.pause-controls dd {
+  margin: 0;
+  text-align: left;
+}
+
+@keyframes game-panel-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* A tela de recompensa abre, e não tem nada. */
+.game-panel-nothing {
+  height: calc(var(--px) * 74);
+  display: grid;
+  place-items: center;
+  border: calc(var(--px) * 1) dashed rgb(255 255 255 / 22%);
+}
+
+.game-panel-nothing p {
+  margin: 0;
+  color: #8f88a3;
+  animation: game-panel-nothing-in 1400ms 2000ms steps(6) both;
+}
+
+@keyframes game-panel-nothing-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Quatro botões em duas colunas, para o obrigado caber inteiro. */
+.game-panel-menu.ending-menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--px) * 4) calc(var(--px) * 8);
+}

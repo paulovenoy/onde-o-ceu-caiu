@@ -1,0 +1,94 @@
+.title {
+  position: absolute;
+  top: calc(var(--px) * 24);
+  left: calc(var(--px) * 20);
+  width: calc(var(--px) * 216);
+  transition: opacity 500ms;
+}
+
+.title[data-leaving="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.title h1 {
+  margin: 0;
+  color: #ffe1a5;
+  font-size: calc(var(--px) * 30);
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 calc(var(--px) * 2) #452e46;
+}
+
+.title-menu {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--px) * 3);
+  margin-top: calc(var(--px) * 22);
+}
+
+.title-question {
+  margin: calc(var(--px) * 14) 0 calc(var(--px) * -12);
+  padding: calc(var(--px) * 3) calc(var(--px) * 8) calc(var(--px) * 6);
+  background: rgb(7 6 14 / 82%);
+  color: #fff0dc;
+  text-align: center;
+}
+
+/* Cabe no espaço entre o título e o menu, sem empurrar os botões. */
+.title-message {
+  height: calc(var(--px) * 18);
+  margin: calc(var(--px) * 2) 0 calc(var(--px) * -20);
+  color: #fff0dc;
+  line-height: calc(var(--px) * 16);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.title-save-file {
+  display: flex;
+  gap: calc(var(--px) * 4);
+}
+
+.title-save-file .pixel-button {
+  width: calc(var(--px) * 106);
+}
+
+.title-discord {
+  position: absolute;
+  top: calc(var(--px) * 6);
+  right: calc(var(--px) * 6);
+}
+
+.title-discord .pixel-button {
+  width: calc(var(--px) * 74);
+}
+
+.title-credit {
+  position: absolute;
+  right: calc(var(--px) * 6);
+  bottom: calc(var(--px) * 4);
+  padding: 0 calc(var(--px) * 5) calc(var(--px) * 2);
+  border: 0;
+  outline: none;
+  background: rgb(7 6 14 / 70%);
+  color: #e8c49c;
+  font: inherit;
+  cursor: pointer;
+}
+
+.title-credit:hover,
+.title-credit:focus-visible {
+  color: #fff0dc;
+}
+
+/* As opções cobrem a tela inteira, e não só a coluna do menu. */
+.title:has(.title-settings) {
+  z-index: 1;
+  inset: 0;
+  width: auto;
+}
+
+.title:has(.title-settings) h1 {
+  visibility: hidden;
+}

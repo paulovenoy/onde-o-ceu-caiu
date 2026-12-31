@@ -1,0 +1,38 @@
+.name-prompt {
+  position: absolute;
+  bottom: calc(var(--px) * 4);
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  width: calc(var(--px) * 220);
+  padding: calc(var(--px) * 4) calc(var(--px) * 10) calc(var(--px) * 6);
+  border: calc(var(--px) * 6) solid transparent;
+  border-image: url("/assets/ui/panel.png") 6 fill / calc(var(--px) * 6) stretch;
+  image-rendering: pixelated;
+  translate: -50%;
+  /* A camada da interface deixa o clique passar. Aqui ele precisa chegar ao campo. */
+  pointer-events: auto;
+}
+
+.name-prompt label {
+  color: #f0a068;
+}
+
+.name-prompt input {
+  width: 100%;
+  margin: calc(var(--px) * 4) 0 0;
+  padding: calc(var(--px) * 1) 0 calc(var(--px) * 3);
+  border: 0;
+  border-bottom: calc(var(--px) * 1) solid #e8c49c;
+  outline: none;
+  background: #07060e;
+  color: #efe6da;
+  font: inherit;
+  text-align: center;
+  caret-color: #e8c49c;
+}
+
+.name-count {
+  justify-self: end;
+  color: #8d8398;
+}

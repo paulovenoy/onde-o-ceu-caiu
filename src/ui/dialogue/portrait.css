@@ -1,0 +1,98 @@
+/* Rosto em dobro do tamanho do jogo, recortado da folha do personagem. */
+.portrait {
+  position: absolute;
+  bottom: calc(var(--px) * -2);
+  left: calc(var(--px) * -4);
+  width: calc(var(--px) * 72);
+  height: calc(var(--px) * 72);
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #4a3a58, #1c1628 72%);
+  clip-path: polygon(10% 0, 90% 0, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0 90%, 0 10%);
+  image-rendering: pixelated;
+}
+
+.portrait::after {
+  position: absolute;
+  inset: 0;
+  background: url("/assets/ui/face-frame.png") center / 100% 100%;
+  content: "";
+}
+
+.portrait-figure,
+.portrait-sheet {
+  position: absolute;
+  /* Os olhos ficam no meio da moldura. Quem é mais baixo sobe na mesma medida. */
+  top: calc(var(--px) * (-15 - 2.2 * var(--drop, 0)));
+  left: calc(var(--px) * -20);
+  width: calc(var(--px) * 112);
+  height: calc(var(--px) * 112);
+}
+
+.portrait-sheet {
+  background-position: 0 0;
+  /* 16 colunas e 8 linhas de quadros de 56 pixels, em dobro. */
+  background-size: calc(var(--px) * 1792) calc(var(--px) * 896);
+}
+
+/* O herói olha e não reconhece: sobra só o contorno. */
+.portrait-sheet[data-stranger] {
+  filter: brightness(0.12) saturate(0);
+}
+
+.portrait-face {
+  position: absolute;
+  inset: calc(var(--px) * 4);
+  background-size: 100% 100%;
+}
+
+.portrait-guide {
+  position: absolute;
+  inset: calc(var(--px) * 4);
+  background-position: 0 calc(var(--px) * -64 * var(--row));
+  background-size: calc(var(--px) * 256) auto;
+}
+
+.portrait-mood {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+}
+
+/* A moldura fica parada. Quem se mexe é a pessoa. */
+.portrait[data-mood="shout"] > span {
+  animation: portrait-shake 90ms steps(2) 6 alternate;
+}
+
+.portrait[data-mood="scared"] > span {
+  animation: portrait-shake 130ms steps(2) infinite alternate;
+}
+
+.portrait[data-mood="laugh"] > span {
+  animation: portrait-bounce 260ms steps(2) 5 alternate;
+}
+
+.portrait[data-mood="sad"] > span {
+  translate: 0 calc(var(--px) * 2);
+}
+
+@keyframes portrait-shake {
+  from {
+    translate: calc(var(--px) * -1) 0;
+  }
+
+  to {
+    translate: calc(var(--px) * 1) 0;
+  }
+}
+
+@keyframes portrait-bounce {
+  to {
+    translate: 0 calc(var(--px) * -2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait[data-mood] > span {
+    animation: none;
+  }
+}

@@ -1,0 +1,133 @@
+.boss-bar {
+  position: absolute;
+  top: calc(var(--px) * 3);
+  left: 50%;
+  width: calc(var(--px) * 230);
+  color: #fff0dc;
+  text-align: center;
+  text-shadow: 0 var(--px) 0 #07060e;
+  pointer-events: none;
+  translate: calc(-50% + var(--px) * 70);
+}
+
+.boss-health {
+  position: relative;
+  height: calc(var(--px) * 11);
+  border: calc(var(--px) * 1) solid #f0a068;
+  outline: calc(var(--px) * 1) solid #1a1033;
+  background: #17121f;
+}
+
+/* A faixa clara demora para acompanhar e mostra o tamanho do golpe. */
+.boss-health::before,
+.boss-health::after {
+  position: absolute;
+  inset: 0;
+  transform: scaleX(var(--fill));
+  transform-origin: left;
+  content: "";
+}
+
+.boss-health::before {
+  background: #ffe0c0;
+  transition: transform 500ms 200ms ease-out;
+}
+
+.boss-health::after {
+  background: linear-gradient(#f08a72 26%, #c2333a 26% 66%, #7c1f34 66%);
+}
+
+.boss-intro {
+  display: flex;
+  position: absolute;
+  inset: auto 0 calc(var(--px) * 26);
+  flex-direction: column;
+  padding: calc(var(--px) * 4) 0 calc(var(--px) * 8);
+  background: linear-gradient(90deg, transparent, rgb(7 6 14 / 90%) 25% 75%, transparent);
+  color: #fff0dc;
+  text-align: center;
+  animation: boss-intro 2600ms both;
+}
+
+.boss-intro strong {
+  color: #fff0dc;
+  font-weight: normal;
+  font-size: calc(var(--px) * 56);
+  line-height: calc(var(--px) * 46);
+  text-shadow: 0 calc(var(--px) * 3) 0 #07060e;
+}
+
+@keyframes boss-intro {
+  0% {
+    letter-spacing: calc(var(--px) * 12);
+    opacity: 0;
+  }
+  18%,
+  85% {
+    letter-spacing: 0;
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* O sono da árvore-mãe enche em vez de esvaziar, e a cor é de noite calma. */
+.boss-bar[data-sleep="true"] .boss-health::after {
+  background: linear-gradient(#a6f4ee, #38b6cf 45%, #23648c);
+}
+
+/* A vida do Devorador não cabe na tela. */
+.boss-bar[data-endless="true"] {
+  left: calc(var(--px) * 180);
+  /* Só até a beirada: passar dela faria a página rolar no celular. */
+  right: 0;
+  width: auto;
+  text-align: left;
+  translate: none;
+}
+
+.boss-bar[data-endless="true"] .boss-health {
+  border-right: 0;
+  clip-path: inset(calc(var(--px) * -2) 0 calc(var(--px) * -2) calc(var(--px) * -2));
+}
+
+.boss-bar[data-endless="true"] .boss-health::after {
+  background: linear-gradient(#4a4268 26%, #1f1a30 26% 66%, #08060d 66%);
+}
+
+/* Dois chefes de pé: uma barra ao lado da outra, para comparar de relance. */
+.boss-pair {
+  display: flex;
+  position: absolute;
+  top: calc(var(--px) * 3);
+  left: calc(var(--px) * 196);
+  gap: calc(var(--px) * 8);
+  width: calc(var(--px) * 236);
+  color: #fff0dc;
+  text-align: center;
+  text-shadow: 0 var(--px) 0 #07060e;
+  pointer-events: none;
+}
+
+.boss-half {
+  flex: 1;
+}
+
+.boss-half:first-child .boss-health {
+  border-color: #a0b0b4;
+}
+
+.boss-half:first-child .boss-health::after {
+  background: linear-gradient(#d4dcdc 26%, #718288 26% 66%, #4e5d66 66%);
+}
+
+.boss-half[data-weak="true"] .boss-health {
+  animation: boss-weak 420ms steps(2) infinite;
+}
+
+@keyframes boss-weak {
+  50% {
+    border-color: #ffffff;
+  }
+}

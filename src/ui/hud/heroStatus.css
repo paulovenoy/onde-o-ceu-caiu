@@ -1,0 +1,212 @@
+.hero-status {
+  position: absolute;
+  top: calc(var(--px) * 5);
+  left: calc(var(--px) * 5);
+  image-rendering: pixelated;
+}
+
+.hero-face {
+  position: relative;
+  width: calc(var(--px) * 44);
+  height: calc(var(--px) * 44);
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #54405e, #17121f 74%);
+  clip-path: polygon(13% 0, 87% 0, 100% 13%, 100% 87%, 87% 100%, 13% 100%, 0 87%, 0 13%);
+}
+
+.hero-face::after {
+  position: absolute;
+  inset: 0;
+  background: url("/assets/ui/face-frame.png") 0 0 / 100% 100%;
+  content: "";
+}
+
+/* O retrato mostra só o rosto da figura inteira. */
+.hero-face-figure {
+  display: block;
+  width: calc(var(--px) * 56);
+  height: calc(var(--px) * 56);
+  margin: calc(var(--px) * (-4 - var(--drop, 0))) 0 0 calc(var(--px) * -6);
+}
+
+.hero-level {
+  position: absolute;
+  top: calc(var(--px) * 33);
+  left: calc(var(--px) * 14);
+  min-width: calc(var(--px) * 16);
+  height: calc(var(--px) * 14);
+  outline: calc(var(--px) * 1) solid #07060e;
+  background: #c9bda8;
+  color: #17121f;
+  line-height: calc(var(--px) * 12);
+  text-align: center;
+}
+
+.hero-bars {
+  position: absolute;
+  top: calc(var(--px) * 4);
+  left: calc(var(--px) * 47);
+}
+
+/* Barras afiadas na ponta, como lâmina. */
+.hero-bar {
+  --cut: calc(var(--px) * 6);
+
+  position: relative;
+  width: calc(var(--px) * 118);
+  height: calc(var(--px) * 14);
+  margin-bottom: calc(var(--px) * 2);
+  background: #07060e;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
+}
+
+.hero-bar::before,
+.hero-bar::after {
+  position: absolute;
+  inset: calc(var(--px) * 1);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
+  content: "";
+}
+
+.hero-bar::before {
+  background: #2a1c28;
+}
+
+.hero-bar::after {
+  background: linear-gradient(var(--light) 22%, var(--main) 22% 64%, var(--dark) 64%);
+  transform: scaleX(var(--fill));
+  transform-origin: left;
+  transition: transform 140ms steps(5);
+}
+
+.hero-bar[data-kind="health"] {
+  --light: #f08a72;
+  --main: #c2333a;
+  --dark: #7c1f34;
+}
+
+.hero-bar[data-kind="health"][data-low="true"]::after {
+  animation: hero-low 620ms steps(2) infinite;
+}
+
+@keyframes hero-low {
+  to {
+    filter: brightness(1.7);
+  }
+}
+
+.hero-bar[data-kind="mana"] {
+  --cut: calc(var(--px) * 3);
+  --light: #9cc0f0;
+  --main: #4a78c8;
+  --dark: #2e4a92;
+
+  width: calc(var(--px) * 90);
+  height: calc(var(--px) * 7);
+}
+
+.hero-bar[data-kind="xp"] {
+  --cut: calc(var(--px) * 2);
+  --light: #e8dcc4;
+  --main: #b8a88c;
+  --dark: #b8a88c;
+
+  width: calc(var(--px) * 70);
+  height: calc(var(--px) * 4);
+}
+
+.hero-bar-numbers {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  color: #fff4ec;
+  line-height: calc(var(--px) * 12);
+  text-align: center;
+  text-shadow: 0 var(--px) 0 #3a0f1e;
+}
+
+/* As habilidades ficam embaixo, perto do olhar durante a luta. */
+.hero-skills {
+  position: absolute;
+  top: calc(var(--px) * 219);
+  left: 0;
+  display: flex;
+  gap: calc(var(--px) * 5);
+}
+
+.hero-skill {
+  position: relative;
+  width: calc(var(--px) * 34);
+  height: calc(var(--px) * 34);
+  border: calc(var(--px) * 6) solid transparent;
+  border-image: url("/assets/ui/slot.png") 6 fill / calc(var(--px) * 6) stretch;
+}
+
+.hero-skill[data-state="ready"] {
+  border-image-source: url("/assets/ui/slot-ready.png");
+}
+
+.hero-skill-icon {
+  position: absolute;
+  inset: calc(var(--px) * -2);
+  background: url("/assets/characters/weapons.png");
+  background-position: calc(var(--px) * -56 * var(--job) - var(--px) * 15) calc(var(--px) * -26);
+  background-size: calc(var(--px) * 784) auto;
+}
+
+.hero-skill[data-icon="star"] .hero-skill-icon {
+  background: url("/assets/king/star-piece.png") center / calc(var(--px) * 18) auto no-repeat;
+}
+
+/* A brasa da forja velha. */
+.hero-skill[data-icon="forge"] .hero-skill-icon {
+  background:
+    url("/assets/ui/item-brasa.png") center / calc(var(--px) * 26) auto no-repeat,
+    radial-gradient(circle, rgb(255 138 60 / 70%), transparent 66%);
+  image-rendering: pixelated;
+}
+
+/* O Cláudio, com um resto de luz do guia. */
+.hero-skill[data-icon="bond"] .hero-skill-icon {
+  background:
+    url("/assets/forest/pebble.png") center / calc(var(--px) * 20) auto no-repeat,
+    radial-gradient(circle, rgb(255 200 97 / 70%), transparent 66%);
+  image-rendering: pixelated;
+}
+
+.hero-skill[data-state="locked"] .hero-skill-icon {
+  filter: brightness(0.25);
+}
+
+.hero-skill::after {
+  position: absolute;
+  inset: calc(var(--px) * -3);
+  background: rgb(7 6 14 / 76%);
+  transform: scaleY(var(--cooldown));
+  transform-origin: bottom;
+  content: "";
+}
+
+.hero-skill-key {
+  position: absolute;
+  z-index: 1;
+  right: calc(var(--px) * -8);
+  bottom: calc(var(--px) * -8);
+  min-width: calc(var(--px) * 13);
+  height: calc(var(--px) * 13);
+  outline: calc(var(--px) * 1) solid #07060e;
+  background: #c9bda8;
+  color: #17121f;
+  line-height: calc(var(--px) * 11);
+  text-align: center;
+}
+
+.hero-skill[data-state="locked"] .hero-skill-key {
+  background: #4a4358;
+  color: #a89cb0;
+}
+
+/* Na conversa, o retrato toma o lugar delas. */
+.ui-root:has(.action-panel) .hero-skills {
+  visibility: hidden;
+}
