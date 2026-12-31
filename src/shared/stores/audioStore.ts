@@ -4,6 +4,7 @@ const KEY = 'aether-audio';
 export type Channel = 'master' | 'music' | 'effects' | 'voices';
 export interface AudioState extends Record<Channel, number> {
   /** Continua tocando com a página em segundo plano. */
+  narration: boolean;
   background: boolean;
 }
 
@@ -12,6 +13,7 @@ const DEFAULTS: AudioState = {
   music: 0.7,
   effects: 0.7,
   voices: 0.7,
+  narration: false,
   background: false,
 };
 
@@ -27,6 +29,7 @@ function read(): AudioState {
       music: volume('music'),
       effects: volume('effects'),
       voices: volume('voices'),
+      narration: saved?.narration === true,
       background: saved?.background === true,
     };
   } catch {

@@ -130,7 +130,14 @@ export function SettingsMenu({ onClose }: { onClose: () => void }) {
 /** Volta ao padrão só a aba aberta. */
 function restore(tab: Tab): void {
   if (tab === 'sound') {
-    setAudio({ master: 1, music: 0.7, effects: 0.7, voices: 0.7, background: false });
+    setAudio({
+      master: 1,
+      music: 0.7,
+      effects: 0.7,
+      voices: 0.7,
+      narration: false,
+      background: false,
+    });
     return;
   }
   if (tab === 'keys') {
@@ -184,6 +191,13 @@ function Sound() {
   const audio = useStore(audioStore);
   return (
     <>
+      {'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window && (
+        <OptionRow
+          label="Narrar diálogos"
+          value={YES_NO(audio.narration)}
+          onStep={() => setAudio({ narration: !audio.narration })}
+        />
+      )}
       {CHANNELS.map(([channel, label]) => (
         <OptionRow
           key={channel}

@@ -1,9 +1,11 @@
+import { useEffect } from 'react';
 import { useStore } from 'zustand';
 import { expressionOf } from '@/content/expressions';
 import { nameAs } from '@/content/losses';
 import type { DialogueLine } from '@/core/dialogue/types';
 import { commands } from '@/shared/commands';
 import { answerStore } from '@/shared/stores/answerStore';
+import { audioStore } from '@/shared/stores/audioStore';
 import { dialogueStore } from '@/shared/stores/dialogueStore';
 import { playerStore } from '@/shared/stores/playerStore';
 import { progressStore } from '@/shared/stores/progressStore';
@@ -27,7 +29,30 @@ function DialogueLineView({ line }: { line: DialogueLine }) {
   const hero = useStore(playerStore, (state) => state.name);
   const cravings = useStore(progressStore, (state) => state.cravings);
   const forgotten = useStore(progressStore, (state) => state.forgotten);
-  const [visible, showAll] = useTypewriter(text, line.speaker);
+  const { narration, voices, master, background } = useStore(audioStore);
+  const narrate = narration && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  useEffect(() => {
+    if (!narrate || !voices || !master || !text.trim()) return;
+    const synth = window.speechSynthesis;
+    const speech = new SpeechSynthesisUtterance(text);
+    const available = synth.getVoices();
+    speech.lang = 'pt-BR';
+    speech.voice =
+      available.find((voice) => /^pt[-_]BR$/i.test(voice.lang)) ??
+      available.find((voice) => /^pt(?:[-_]|$)/i.test(voice.lang)) ??
+      null;
+    speech.volume = master * voices;
+    if (background || !document.hidden) synth.speak(speech);
+    const onVisibility = () => {
+      if (!background && document.hidden) synth.cancel();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      synth.cancel();
+    };
+  }, [text, narrate, voices, master, background]);
+  const [visible, showAll] = useTypewriter(text, line.speaker, !narrate);
   const done = visible >= text.length;
 
   const advance = () => {
