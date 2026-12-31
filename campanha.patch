@@ -1,0 +1,328 @@
+diff --git a/index.html b/index.html
+index 092dbe5..0d8ebb9 100644
+--- a/index.html
++++ b/index.html
+@@ -9,7 +9,7 @@
+     <link rel="manifest" href="/jogo.webmanifest" />
+     <link rel="apple-touch-icon" href="/icone-app.png" />
+     <link rel="icon" type="image/png" href="/icone.png" />
+-    <title>Crônicas de Aether</title>
++    <title>Onde o Céu Caiu</title>
+   </head>
+   <body>
+     <div id="root">
+@@ -25,7 +25,7 @@
+           font: 18px monospace;
+         "
+       >
+-        Acendendo a Estrela...
++        Procurando o norte...
+       </p>
+     </div>
+     <script type="module" src="/src/app/main.tsx"></script>
+diff --git a/public/jogo.webmanifest b/public/jogo.webmanifest
+index df596f0..4e1e9ce 100644
+--- a/public/jogo.webmanifest
++++ b/public/jogo.webmanifest
+@@ -1,6 +1,6 @@
+ {
+-  "name": "Crônicas de Aether",
+-  "short_name": "Aether",
++  "name": "Onde o Céu Caiu",
++  "short_name": "Céu Caiu",
+   "lang": "pt-BR",
+   "start_url": "./",
+   "scope": "./",
+diff --git a/src/content/credits.ts b/src/content/credits.ts
+index 0cafe17..513531c 100644
+--- a/src/content/credits.ts
++++ b/src/content/credits.ts
+@@ -13,7 +13,7 @@ export const GAME = {
+   discord: 'realizar',
+   /** Convite do servidor. Enquanto estiver vazio, o botão do Discord não aparece. */
+   discordInvite: 'https://discord.gg/xWcuCmRXyC',
+-  about: 'Crônicas de Aether é feito por Frosty, por diversão.',
++  about: 'Onde o Céu Caiu é feito por Frosty, por diversão.',
+   donations: [
+     { label: 'Apoiar o jogo (Pix)', url: 'https://livepix.gg/frimu' },
+   ] as readonly Donation[],
+@@ -42,7 +42,7 @@ export const BIG_UPDATE = {
+ export const NEXT_UPDATE = {
+   title: 'Obrigado por jogar!',
+   lines: [
+-    'A história de Aether terminou, e você foi até o fim.',
++    'Os cartógrafos de Orla ganharam um norte. Quem atravessou as estradas pode enfim escolher onde ficar.',
+     'Em breve, um novo jogo. Fique de olho no Discord!',
+     `Conheça também a ${KYLURI.name}, outro projeto de ${GAME.author}. ${KYLURI.about}`,
+   ],
+diff --git a/src/content/dialogues/chapterEighteen.ts b/src/content/dialogues/chapterEighteen.ts
+index f46b576..b4a0c75 100644
+--- a/src/content/dialogues/chapterEighteen.ts
++++ b/src/content/dialogues/chapterEighteen.ts
+@@ -68,7 +68,7 @@ export const eveLines = {
+ 
+ export const doorLines = {
+   enters: [
+-    note('Por dentro, a Estrela partida.'),
++    note('Do outro lado da porta, as lascas de Venoy giram como agulhas sem mostrador.'),
+     note('As salas são os reinos, como eram há cem anos. Vazios.'),
+     note('A setinha sabe o caminho.'),
+   ] as readonly DialogueLine[],
+@@ -130,7 +130,7 @@ export const dayLines = {
+   screams: 'E joga no abismo. A luz grita enquanto cai.',
+   stands: 'O que ficou de pé levanta a cabeça. Não tem mais rosto.',
+   falls: 'A luz branca cai por cem anos.',
+-  wakes: 'Acorde, alma sem forma...',
++  wakes: 'A estrela Venoy, a mais brilhante no céu, saiu do lugar.',
+ };
+ 
+ /** O que ele diz de quem ficou esperando. */
+@@ -178,7 +178,9 @@ export const faceLines = {
+   last: { title: 'O primeiro golpe', text: 'O que o Ivo ensinou. De perto, com a sua mão.' },
+   kneels: [
+     note('O Viajante cai de joelhos.'),
+-    note('A Estrela inteira está na sua mão.'),
++    note(
++      'Pela primeira vez desde a queda, todos os ponteiros de Orla concordam. Venoy cabe na palma da sua mão.',
++    ),
+   ] as readonly DialogueLine[],
+   opens: [
+     note('Dessa vez, a mão abre.'),
+@@ -280,7 +282,7 @@ export const lastNotices = {
+ 
+ /** Os créditos, na ordem em que sobem. */
+ export const creditRoll: readonly { title: string; names: readonly string[] }[] = [
+-  { title: 'Crônicas de Aether', names: ['Uma história de Frosty'] },
++  { title: 'Onde o Céu Caiu', names: ['Uma história de Frosty'] },
+   { title: 'História, direção e criação', names: ['Frosty'] },
+   { title: 'Com', names: ['Anciã Maelis', 'O guia', 'Naya', 'Vésper', 'Carvão'] },
+   {
+diff --git a/src/content/dialogues/chapterOne.ts b/src/content/dialogues/chapterOne.ts
+index cc1200c..4f9e61b 100644
+--- a/src/content/dialogues/chapterOne.ts
++++ b/src/content/dialogues/chapterOne.ts
+@@ -17,10 +17,10 @@ const say = (speaker: string, text: string): DialogueLine => ({ speaker, text })
+ export const PROMISE = ['Eu volto.', 'Não sei se dá.'] as const;
+ 
+ export const guideArrives: readonly DialogueLine[] = [
+-  say('Deusa', 'Este é o seu guia. Ele conhece todos os caminhos de Aether.'),
+-  say(GUIDE, 'Todos? Eu falei "alguns".'),
++  say('Deusa', 'Seu guia desenhou os caminhos de Orla antes de os ponteiros virarem.'),
++  say(GUIDE, 'Desenhei a estrada. As manchas no papel são de sopa.'),
+   say('Deusa', 'Ele fica com você até o primeiro grande perigo. Depois, volta para mim.'),
+-  say(GUIDE, 'Combinado. Bora? Para que lado é a porta?'),
++  say(GUIDE, 'Guardei um cantinho do mapa em branco. Vamos descobrir o que cabe ali?'),
+ ];
+ 
+ /** A luta que cai em cima da mesa de comida. */
+diff --git a/src/content/dialogues/chapterTwo.ts b/src/content/dialogues/chapterTwo.ts
+index 3f72a8b..d950d2a 100644
+--- a/src/content/dialogues/chapterTwo.ts
++++ b/src/content/dialogues/chapterTwo.ts
+@@ -18,7 +18,10 @@ export const nayaFalls = {
+     say(NAYA, 'Desculpa! Desculpa! Eu mirei no cogumelo!'),
+     say(GUIDE, 'Eu pareço um cogumelo?'),
+     say(NAYA, 'De cima? Muito.'),
+-    say(NAYA, 'Eu sou a Naya! Estou desenhando o mapa de Aether inteiro.'),
++    say(
++      NAYA,
++      'Sou a Naya. Copio os mapas antigos de Orla antes que alguém corrija o norte a tinta.',
++    ),
+     say(NAYA, 'Hoje eu só me perdi quatro vezes.'),
+     say(HERO, 'E ainda é cedo.'),
+     say(NAYA, 'Né? Dia bom! A rainha fica lá em cima, no pé da árvore. É só ir pulando.'),
+@@ -31,7 +34,7 @@ export const legend = [
+     YSOLDE,
+     'Então os cogumelos trouxeram alguém. Eu sou Ysolde, e esta cidade é tudo o que restou do meu povo.',
+   ),
+-  say(YSOLDE, 'Vejo um pedaço da Estrela em você. Brilha mais do que deveria.'),
++  say(YSOLDE, 'Venoy deixou um caco em você. Minha bússola está apontando para o seu bolso.'),
+   say(
+     YSOLDE,
+     'Há cem anos, alguém com a sua luz passou por aqui. O Viajante. Juntou todos os pedaços da Estrela.',
+@@ -43,7 +46,10 @@ export const legend = [
+   say(GUIDE, 'Grande, escuro, com luzes no peito?'),
+   say(YSOLDE, 'Vocês o viram?'),
+   say(GUIDE, 'Não. Imagina. Perguntei por perguntar.'),
+-  say(YSOLDE, 'Outro pedaço caiu aqui. A terra o engoliu, e a árvore-mãe não dorme desde então.'),
++  say(
++    YSOLDE,
++    'Enterramos uma lasca sob a árvore-mãe para guiar quem se perdesse. Agora as raízes tentam desenterrá-la.',
++  ),
+   say(YSOLDE, 'Vá ao templo de Mirwen, a oeste, e reze. Em Raizalta, só ouvimos quem ela ouviu.'),
+ ];
+ 
+diff --git a/src/content/dialogues/goddessAwakening.ts b/src/content/dialogues/goddessAwakening.ts
+index a54b9d7..ccd70cd 100644
+--- a/src/content/dialogues/goddessAwakening.ts
++++ b/src/content/dialogues/goddessAwakening.ts
+@@ -3,22 +3,28 @@ import type { DialogueLine } from '@/core/dialogue/types';
+ const speaker = 'Deusa';
+ 
+ export const goddessAwakening: readonly DialogueLine[] = [
+-  { speaker, text: 'Acorde, alma sem forma...' },
+-  { speaker, text: 'A Estrela Mãe se partiu, e algo devora os pedaços.' },
+-  { speaker, text: 'Você ainda não é ninguém. Caminhe até os altares e escolha quem será.' },
++  { speaker, text: 'A estrela Venoy, a mais brilhante no céu, saiu do lugar.' },
++  {
++    speaker,
++    text: 'Primeiro, os ponteiros viraram para o chão. Depois, ouvimos os pedaços dela baterem nos telhados.',
++  },
++  {
++    speaker,
++    text: 'Encontrei você onde o primeiro caiu. Os altares guardam o que a queda levou. Toque neles.',
++  },
+   { speaker, text: 'Que sangue corre em você?' },
+ ];
+ 
+ export const goddessAsksClass: readonly DialogueLine[] = [
+-  { speaker, text: 'Qual caminho seus pés conhecem?' },
++  { speaker, text: 'Uma arma pode pesar na mão e ainda assim parecer sua. Qual você reconhece?' },
+ ];
+ 
+ export const goddessAsksLook: readonly DialogueLine[] = [
+-  { speaker, text: 'Já dá para ver um rosto aí. Olhe na água da estrela e me diga como ele é.' },
++  { speaker, text: 'A água do altar ficou quieta. Chegue mais perto. Quem está olhando de volta?' },
+ ];
+ 
+ export const goddessOffersBlessing: readonly DialogueLine[] = [
+-  { speaker, text: 'Aceite uma última dádiva.' },
++  { speaker, text: 'Leve uma bênção. Daqui em diante, os caminhos mudam enquanto a gente anda.' },
+ ];
+ 
+ export const goddessAsksName: readonly DialogueLine[] = [
+@@ -31,7 +37,10 @@ export const goddessSaysFarewell = (
+   job: string,
+ ): readonly DialogueLine[] => [
+   { speaker, text: `${name}. ${race}, ${job}.` },
+-  { speaker, text: 'É assim que o Aether vai lembrar de você.' },
++  {
++    speaker,
++    text: 'Pronto. Mesmo que as placas mudem de lugar, alguém vai saber por quem chamar.',
++  },
+ ];
+ 
+ export const goddessOffersGuide: readonly DialogueLine[] = [
+diff --git a/src/content/voices.ts b/src/content/voices.ts
+index 1b02c20..a52062a 100644
+--- a/src/content/voices.ts
++++ b/src/content/voices.ts
+@@ -15,7 +15,7 @@ export const voices: Record<string, Voice> = {
+   Viajante: { pitch: 176, mouth: 1 },
+   Menina: { pitch: 344, mouth: 1.24 },
+   Deusa: { pitch: 262, mouth: 1.02 },
+-  'Estrela Mãe': { pitch: 294, mouth: 1.05 },
++  Venoy: { pitch: 294, mouth: 1.05 },
+   Mirwen: { pitch: 247, mouth: 1.04 },
+   'Anciã Maelis': { pitch: 196, mouth: 1.02, rough: 0.35 },
+   'Mestre Ivo': { pitch: 108, mouth: 0.9, rough: 0.4 },
+diff --git a/src/game/scenes/BanquetScene.ts b/src/game/scenes/BanquetScene.ts
+index 48b0566..55fe1b8 100644
+--- a/src/game/scenes/BanquetScene.ts
++++ b/src/game/scenes/BanquetScene.ts
+@@ -534,7 +534,7 @@ export class BanquetScene extends AdventureScene {
+     await this.wait(1500);
+     this.host = undefined;
+     heroVitals.heal(heroVitals.stats.maxHealth);
+-    await this.say('Estrela Mãe', gulaLines.star);
++    await this.say('Venoy', gulaLines.star);
+     this.focus = { x: 560, y: 368 };
+     await this.wait(700);
+     await this.say('Criança', gulaLines.child);
+diff --git a/src/game/scenes/HeartwoodScene.ts b/src/game/scenes/HeartwoodScene.ts
+index aa2bd30..ad17830 100644
+--- a/src/game/scenes/HeartwoodScene.ts
++++ b/src/game/scenes/HeartwoodScene.ts
+@@ -502,7 +502,7 @@ export class HeartwoodScene extends AdventureScene {
+     this.tweens.add({ targets: [star, glow], ...above, duration: 1500, ease: 'Sine.easeInOut' });
+     this.hero.face('down');
+     await this.wait(1700);
+-    await this.speak('Estrela Mãe', motherLines.star);
++    await this.speak('Venoy', motherLines.star);
+     this.tweens.add({ targets: star, y: this.hero.y - 8, scale: 0, duration: 500 });
+     this.tweens.add({ targets: glow, alpha: 0, duration: 900 });
+     await this.wait(500);
+diff --git a/src/game/scenes/KingScene.ts b/src/game/scenes/KingScene.ts
+index 3bd43c1..bd773aa 100644
+--- a/src/game/scenes/KingScene.ts
++++ b/src/game/scenes/KingScene.ts
+@@ -357,7 +357,7 @@ export class KingScene extends AdventureScene {
+     this.tweens.add({ targets: star, ...above, duration: 700, ease: 'Sine.easeInOut' });
+     this.tweens.add({ targets: glow, x: above.x, y: above.y - 18, duration: 700 });
+     await this.wait(900);
+-    await this.talk('Estrela Mãe', kingLines.star);
++    await this.talk('Venoy', kingLines.star);
+     sessionStore.setState({ phase: 'cutscene' });
+     this.tweens.add({ targets: star, y: this.hero.y - 6, scale: 0, duration: 500 });
+     this.tweens.add({ targets: glow, alpha: 0, delay: 400, duration: 700 });
+diff --git a/src/game/scenes/VillageScene.ts b/src/game/scenes/VillageScene.ts
+index 4ad2dc0..cc97ffd 100644
+--- a/src/game/scenes/VillageScene.ts
++++ b/src/game/scenes/VillageScene.ts
+@@ -561,7 +561,7 @@ export class VillageScene extends AdventureScene {
+     });
+   }
+ 
+-  /** O pedaço da Estrela Mãe que flutua sobre a fonte. */
++  /** O pedaço da Venoy que flutua sobre a fonte. */
+   private createShard(): void {
+     const fountain = PROPS.find(({ kind }) => kind === 'fountain');
+     if (!fountain) return;
+diff --git a/src/ui/title/TitleScreen.tsx b/src/ui/title/TitleScreen.tsx
+index 0644aaa..e53febf 100644
+--- a/src/ui/title/TitleScreen.tsx
++++ b/src/ui/title/TitleScreen.tsx
+@@ -1,7 +1,6 @@
+ import { useState } from 'react';
+ import { useStore } from 'zustand';
+ import { GAME, KYLURI } from '@/content/credits';
+-import { assetUrl } from '@/shared/assetUrl';
+ import { commands } from '@/shared/commands';
+ import type { SaveData } from '@/shared/save';
+ import { eraseSave, saveStore, writeSave } from '@/shared/stores/saveStore';
+@@ -66,9 +65,7 @@ export function TitleScreen() {
+   return (
+     <>
+       <div className="title" data-leaving={phase === 'starting'}>
+-        <h1>
+-          <img src={assetUrl('assets/title/logo.png')} alt="Crônicas de Aether" draggable={false} />
+-        </h1>
++        <h1>Onde o Céu Caiu</h1>
+         <TitleMenu />
+       </div>
+       {GAME.discordInvite && (
+diff --git a/src/ui/title/title.css b/src/ui/title/title.css
+index ec35252..1ca2c1d 100644
+--- a/src/ui/title/title.css
++++ b/src/ui/title/title.css
+@@ -13,12 +13,11 @@
+ 
+ .title h1 {
+   margin: 0;
+-  line-height: 0;
+-}
+-
+-.title h1 img {
+-  width: 100%;
+-  image-rendering: pixelated;
++  color: #ffe1a5;
++  font-size: calc(var(--px) * 30);
++  line-height: 1;
++  text-align: center;
++  text-shadow: 0 calc(var(--px) * 2) #452e46;
+ }
+ 
+ .title-menu {
+diff --git a/src/ui/touch/RotateNotice.tsx b/src/ui/touch/RotateNotice.tsx
+index e2a1765..76334b4 100644
+--- a/src/ui/touch/RotateNotice.tsx
++++ b/src/ui/touch/RotateNotice.tsx
+@@ -30,7 +30,7 @@ export function RotateNotice() {
+   return (
+     <section className="rotate-notice" aria-label="Vire o celular">
+       <span className="rotate-phone" aria-hidden="true" />
+-      <h1>Crônicas de Aether</h1>
++      <h1>Onde o Céu Caiu</h1>
+       <p>Vire o celular de lado para jogar.</p>
+       {canGoFullscreen() ? (
+         <button type="button" onClick={() => void goLandscape()}>
