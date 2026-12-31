@@ -4,7 +4,7 @@
 
 Os ponteiros viram para o chão. Em Orla, uma cartógrafa corre para copiar os mapas antes que alguém corrija o norte a tinta.
 
-Esta adaptação de **Crônicas de Aether**, de Frosty, muda a abertura no santuário, encontros dos capítulos 1 e 2 e passagens do capítulo 18. O arquivo `campanha.patch` reúne os diálogos, os créditos e o novo título para o menu, o navegador e a tela inicial do celular.
+Esta adaptação de **Crônicas de Aether**, feita por **Venoy**, muda a abertura no santuário, encontros dos capítulos 1 e 2 e passagens do capítulo 18. O arquivo `campanha.patch` reúne os diálogos, os créditos e o novo título para o menu, o navegador e a tela inicial do celular.
 
 ## Jogar no computador
 
