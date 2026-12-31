@@ -12,15 +12,15 @@
 
 ![Campanha: 18 capítulos](https://img.shields.io/badge/Campanha-18%20cap%C3%ADtulos-4169E1?style=flat-square) ![Narrativa: 2 finais](https://img.shields.io/badge/Narrativa-2%20finais-4169E1?style=flat-square) ![Idioma: PT-BR](https://img.shields.io/badge/Idioma-PT--BR-4169E1?style=flat-square) ![Plataforma: Web • Desktop e Mobile](https://img.shields.io/badge/Plataforma-Web%20%E2%80%A2%20Desktop%20e%20Mobile-4169E1?style=flat-square)
 
-[História](#-história) · [Personagens](#-crie-seu-viajante) · [Mundo](#-explore-orla) · [Combate](#-combate-e-progressão) · [Controles](#-controles) · [Desenvolvimento](#-desenvolvimento)
+[História](#história) · [Personagens](#crie-seu-viajante) · [Mundo](#explore-orla) · [Combate](#combate-e-progressão) · [Controles](#controles) · [Desenvolvimento](#desenvolvimento)
 
-<img src="docs/imagens/readme/capa.png" width="100%" alt="Arte de capa de Onde o Céu Caiu" />
+<img src="public/assets/title/sky.png" width="100%" alt="Céu estrelado de Orla, no cenário de abertura do jogo" />
 
 </div>
 
 ---
 
-## ✦ História
+## História
 
 > A estrela Venoy saiu do lugar. Em Orla, os ponteiros agora apontam para o chão.
 
@@ -30,7 +30,7 @@ Uma cartógrafa corre para copiar os mapas antes que alguém corrija o norte a t
 
 A jornada começa com a criação do personagem e cresce em escala: de vilas e florestas a desertos, oceanos e cidades onde as regras do próprio mundo se transformam.
 
-## ✦ O que você encontra
+## O que você encontra
 
 | 11 raças | 14 classes | 4 guias | 18 capítulos |
 | :---: | :---: | :---: | :---: |
@@ -43,7 +43,7 @@ A jornada começa com a criação do personagem e cresce em escala: de vilas e f
 - **Experiência multiplataforma:** jogue no navegador do computador ou do celular, com controles adaptados.
 - **Progresso local:** salvamento automático, exportação e importação do personagem.
 
-## ✦ Crie seu viajante
+## Crie seu viajante
 
 Escolha entre 11 raças e 14 classes. Cada classe oferece um ataque básico, um golpe pesado e quatro habilidades. Personalize também pele, cabelo, olhos, rosto e roupa.
 
@@ -57,7 +57,7 @@ Faísca, Nino, Lua e Canela dão dicas e disputam a pontuação com você. Escol
 <img src="docs/imagens/readme/guias.png" alt="Faísca, Nino, Lua e Canela" width="72%" />
 </div>
 
-## ✦ Explore Orla
+## Explore Orla
 
 Cada região combina uma identidade visual própria com desafios e mecânicas diferentes. Espie alguns dos destinos abaixo, sem revelar os finais.
 
@@ -81,7 +81,7 @@ Cada região combina uma identidade visual própria com desafios e mecânicas di
 | ![Altoraio](docs/imagens/altoraio.png) | ![Cristalys](docs/imagens/cristalys.png) |
 | Uma cidade entre céus e tempestades. | Um mundo de gelo e reflexos. |
 
-## ✦ Combate e progressão
+## Combate e progressão
 
 Os encontros exigem atenção ao movimento e à distância, além de combinar ataques e habilidades. Com o avanço da história, o viajante desbloqueia novos recursos, incluindo planar, retroceder dois segundos e chamar um reflexo.
 
@@ -97,7 +97,7 @@ Os encontros exigem atenção ao movimento e à distância, além de combinar at
 | ![Titereiro](docs/imagens/readme/titereiro.png) | ![Hidra](docs/imagens/readme/hidra.png) | ![Rei Escória](docs/imagens/readme/rei-escoria.png) |
 | Um espetáculo que ganha vida. | Um confronto de várias cabeças. | Um duelo entre metal e fogo. |
 
-## ✦ Controles
+## Controles
 
 | Ação | Teclado e mouse |
 | :--- | :--- |
@@ -119,7 +119,7 @@ Vire o aparelho na horizontal. Use o polegar esquerdo para movimentar o viajante
 <img src="docs/imagens/celular.png" alt="Interface do jogo com controles de toque" width="80%" />
 </div>
 
-## ✦ Salvamento, som e acessibilidade
+## Salvamento, som e acessibilidade
 
 | Recurso | Como funciona |
 | :--- | :--- |
@@ -131,7 +131,7 @@ Vire o aparelho na horizontal. Use o polegar esquerdo para movimentar o viajante
 
 > **Importante:** o save fica no armazenamento local do navegador. Exporte uma cópia antes de limpar os dados do site ou trocar de aparelho.
 
-## ✦ Desenvolvimento
+## Desenvolvimento
 
 O jogo combina um motor de renderização 2D com uma interface React e lógica independente em TypeScript.
 
@@ -183,7 +183,7 @@ O motor roda em resolução lógica de 480 × 270, ampliada em escalas inteiras.
 
 [**Leia o guia técnico completo →**](docs/DESENVOLVIMENTO.md)
 
-## ✦ Créditos e comunidade
+## Créditos e comunidade
 
 - **Edição Venoy:** [Paulo Venoy](https://github.com/paulovenoy) · [Venoy Studio](https://venoystudio.online/).
 - **Projeto original:** [Crônicas de Aether](https://github.com/realizarei/cronicas-de-aether), de [realizarei](https://github.com/realizarei). O código e o universo têm origem nesse projeto; esta edição preserva a atribuição.
